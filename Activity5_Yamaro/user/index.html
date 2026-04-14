@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Lookup System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-size: 18px;
+            color: blue;
+        }
+    </style>
+
+    <script>
+        function loadUser() {
+            var id = document.getElementById("id").value;
+
+            // Check empty input
+            if (id === "") {
+                document.getElementById("output").innerHTML = "⚠ Please enter a User ID";
+                return;
+            }
+
+            var xhttp = new XMLHttpRequest();
+
+            xhttp.onreadystatechange = function() {
+                if (this.readyState == 4) {
+                    if (this.status == 200) {
+                        document.getElementById("output").innerHTML = this.responseText;
+                    } else {
+                        document.getElementById("output").innerHTML = "❌ Error loading data.";
+                    }
+                }
+            };
+
+            xhttp.open("GET", "getUser.php?id=" + encodeURIComponent(id), true);
+            xhttp.send();
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>User Lookup System</h2>
+<p>Enter User ID (1 - 3)</p>
+
+<input type="text" id="id" placeholder="Enter ID">
+<button onclick="loadUser()">Search</button>
+
+<div id="output"></div>
+
+</body>
+</html>
